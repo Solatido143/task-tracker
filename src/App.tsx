@@ -1,12 +1,29 @@
-import './App.css'
+import { useState } from 'react'
+import TaskForm from './TaskForm'
+import Table from './Table'
+import type { Task } from './types'
+import Calc from './Calc'
 
 function App() {
+  const [tasks, setTasks] = useState<Task[]>([])
+
+  const addTask = (task: Task) => {
+    setTasks([...tasks, task]);
+  }
+
+  const deleteTask = (id: number) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
   return (
-    <div>
-      <div className='mb-6'>
-        <input type='text' placeholder='Enter task' className='bg-gray-50 border border-gray-400 text-sm rounded focus:outline-blue-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body'></input>
-      </div>
-      <button className='text-white box-border border border-transparent bg-blue-500 hover:bg-blue-600 focus:outline-4 focus:-outline-offset-1 focus:outline-blue-500 active:bg-blue-700 shadow-xs font-medium leading-5 rounded text-sm px-4 py-2.5'>Add task</button>
+    <Calc />
+  )
+
+  return (
+    <div className="max-w-4xl mx-auto p-4">
+      <h2>Task Tracker</h2>
+      <TaskForm addTask={addTask} />
+      <Table tasks={tasks} deleteTask={deleteTask} />
     </div>
   )
 }
