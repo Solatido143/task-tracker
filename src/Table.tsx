@@ -34,7 +34,7 @@ export default function Table({ tasks, deleteTask, toggleTask }: TableProps) {
                         <tr className="odd:bg-gray-100 even:bg-white border-b border-gray-200" key={task.id}>
                             <td className="px-6 py-4 hidden">{task.id}</td>
                             <td onClick={() => toggleTask(task.id)} className={`px-6 py-4 cursor-pointer ${task.status ? `line-through` : '' }`}>{task.name}</td>
-                            <td className="px-6 py-4">{task.status ? 'Completed' : 'Pending'}</td>
+                            <td className={`px-6 py-4 ${task.status ? 'text-green-500' : ''}`}>{task.status ? 'Completed' : 'Pending'}</td>
                             <td className="px-6 py-4">
                                 <button onClick={() => deleteTask(task.id)} className="text-red-500 hover:text-red-700">Delete</button>
                             </td>
